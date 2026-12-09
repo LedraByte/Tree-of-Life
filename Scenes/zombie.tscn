@@ -6,8 +6,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3h7ij"]
 size = Vector2(142, 154)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nmgc"]
-size = Vector2(146, 20)
+[sub_resource type="CircleShape2D" id="CircleShape2D_rsuno"]
+radius = 96.13012
 
 [node name="zombie" type="CharacterBody2D" unique_id=1093243137]
 collision_layer = 2
@@ -23,11 +23,16 @@ position = Vector2(1, -10)
 shape = SubResource("RectangleShape2D_3h7ij")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=1055018774]
-collision_layer = 2
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1825454035]
-position = Vector2(0, -95)
-shape = SubResource("RectangleShape2D_7nmgc")
+position = Vector2(1, -21)
+shape = SubResource("CircleShape2D_rsuno")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=973663821]
+process_callback = 0
+wait_time = 0.2
 
 [connection signal="area_entered" from="DetectionArea" to="." method="_on_detection_area_area_entered"]
 [connection signal="area_exited" from="DetectionArea" to="." method="_on_detection_area_area_exited"]
+[connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]

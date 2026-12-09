@@ -4,4 +4,4 @@ extends Node2D
 
 func _ready() -> void:
 	for child in get_children():
-		child.setTarget(tree)
+		child.set_target(tree)
