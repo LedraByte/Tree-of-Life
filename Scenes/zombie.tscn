@@ -6,7 +6,11 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3h7ij"]
 size = Vector2(142, 154)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nmgc"]
+size = Vector2(146, 20)
+
 [node name="zombie" type="CharacterBody2D" unique_id=1093243137]
+collision_layer = 2
 script = ExtResource("1_n70j1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2006688008]
@@ -17,3 +21,18 @@ texture = ExtResource("1_h3kin")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108575566]
 position = Vector2(1, -10)
 shape = SubResource("RectangleShape2D_3h7ij")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1055018774]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1825454035]
+position = Vector2(0, -95)
+shape = SubResource("RectangleShape2D_7nmgc")
+
+[node name="Timer" type="Timer" parent="." unique_id=2121122503]
+wait_time = 2.0
+autostart = true
+
+[connection signal="area_entered" from="DetectionArea" to="." method="_on_detection_area_area_entered"]
+[connection signal="area_exited" from="DetectionArea" to="." method="_on_detection_area_area_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
