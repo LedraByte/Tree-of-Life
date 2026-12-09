@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cgahcs40dry7d"]
+
+[ext_resource type="Texture2D" uid="uid://c3d20feu53u44" path="res://Assets/Tree.png" id="1_0vwjc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iwtb6"]
+radius = 75.00667
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nmgc"]
+size = Vector2(39, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wl6ik"]
+size = Vector2(92, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ais0"]
+size = Vector2(41, 20)
+
+[node name="Tree" type="StaticBody2D" unique_id=1081508733]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=651456768]
+position = Vector2(0, -22)
+scale = Vector2(1, 1.6875)
+texture = ExtResource("1_0vwjc")
+
+[node name="RangeArea" type="Area2D" parent="." unique_id=903764659]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RangeArea" unique_id=711019987]
+position = Vector2(-1, 5)
+shape = SubResource("CircleShape2D_iwtb6")
+
+[node name="HitboxArea" type="Area2D" parent="." unique_id=577116695]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitboxArea" unique_id=1677908513]
+position = Vector2(-1.5, -21.5)
+shape = SubResource("RectangleShape2D_7nmgc")
+
+[node name="GasCloud" type="Node2D" parent="." unique_id=1617687822]
+position = Vector2(-1, 5)
+
+[node name="ColorRect" type="ColorRect" parent="GasCloud" unique_id=469443371]
+offset_left = -46.0
+offset_top = 8.0
+offset_right = 47.0
+offset_bottom = 50.0
+color = Color(0.38607305, 0.6093094, 0.12729752, 1)
+
+[node name="GasDmgArea" type="Area2D" parent="GasCloud" unique_id=1313755634]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GasCloud/GasDmgArea" unique_id=1170079593]
+position = Vector2(0, 29)
+shape = SubResource("RectangleShape2D_wl6ik")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=819466960]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_8ais0")

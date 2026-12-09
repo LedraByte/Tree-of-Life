@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bf5r7aq8vxdiy"]
 
 [ext_resource type="Script" uid="uid://btsdixkstikmf" path="res://Scripts/world.gd" id="1_go701"]
+[ext_resource type="PackedScene" uid="uid://cgahcs40dry7d" path="res://Scenes/tree.tscn" id="3_5a7ea"]
 [ext_resource type="Script" uid="uid://c1f0sp3jtufid" path="res://Scripts/day_night.gd" id="4_8j60k"]
+[ext_resource type="PackedScene" uid="uid://c6w7fjdt3mbdm" path="res://Scenes/zombie.tscn" id="4_fo5ed"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5a7ea"]
 load_path = "res://.godot/imported/Grass.png-388c6434b6c314dae2f1f448062eea69.ctex"
@@ -10,11 +12,11 @@ load_path = "res://.godot/imported/Grass.png-388c6434b6c314dae2f1f448062eea69.ct
 script = ExtResource("1_go701")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=774787822]
-position = Vector2(859, 582)
+visible = false
+position = Vector2(868, 543)
 texture = SubResource("CompressedTexture2D_5a7ea")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1069492162]
-visible = false
 offset_left = -4.0
 offset_top = -3.0
 offset_right = 36.0
@@ -25,3 +27,12 @@ scale = Vector2(48.4, 27.84)
 position = Vector2(302, 171)
 scale = Vector2(2.4, 2.4)
 script = ExtResource("4_8j60k")
+
+[node name="Entities" type="Node2D" parent="." unique_id=762395101]
+
+[node name="Tree" parent="." unique_id=1497681995 instance=ExtResource("3_5a7ea")]
+position = Vector2(952, 277.00003)
+scale = Vector2(3.435, 3.435)
+
+[node name="zombie" parent="." unique_id=1093243137 instance=ExtResource("4_fo5ed")]
+position = Vector2(949, 794)

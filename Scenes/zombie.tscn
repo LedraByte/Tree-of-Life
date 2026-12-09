@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c6w7fjdt3mbdm"]
+
+[ext_resource type="Texture2D" uid="uid://cc4ep3dhv1xud" path="res://Assets/tds_zombie/export/skeleton-idle_0.png" id="1_h3kin"]
+[ext_resource type="Script" uid="uid://6phnvm867sru" path="res://Scripts/zombie.gd" id="1_n70j1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3h7ij"]
+size = Vector2(142, 154)
+
+[node name="zombie" type="CharacterBody2D" unique_id=1093243137]
+script = ExtResource("1_n70j1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2006688008]
+position = Vector2(-7, -17)
+rotation = -1.5707964
+texture = ExtResource("1_h3kin")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=108575566]
+position = Vector2(1, -10)
+shape = SubResource("RectangleShape2D_3h7ij")

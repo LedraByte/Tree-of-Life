@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://mo3hi4nncxn4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wl6ik"]
+size = Vector2(92, 40)
+
+[node name="GasCloud" type="Node2D" unique_id=1567207931]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=420463550]
+offset_left = -45.0
+offset_top = -21.0
+offset_right = 48.0
+offset_bottom = 21.0
+color = Color(0.38607305, 0.6093094, 0.12729752, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="GasDmgArea" type="Area2D" parent="." unique_id=1170470014]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GasDmgArea" unique_id=2047639166]
+shape = SubResource("RectangleShape2D_wl6ik")
