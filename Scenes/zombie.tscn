@@ -33,6 +33,10 @@ shape = SubResource("CircleShape2D_rsuno")
 process_callback = 0
 wait_time = 0.2
 
+[node name="SelfDestruct" type="Timer" parent="." unique_id=706380502]
+wait_time = 3.0
+
 [connection signal="area_entered" from="DetectionArea" to="." method="_on_detection_area_area_entered"]
 [connection signal="area_exited" from="DetectionArea" to="." method="_on_detection_area_area_exited"]
 [connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]
+[connection signal="timeout" from="SelfDestruct" to="." method="_on_self_destruct_timeout"]
