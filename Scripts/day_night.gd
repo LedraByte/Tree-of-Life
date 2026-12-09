@@ -9,12 +9,18 @@ signal itsDay
 
 func set_day() -> void:
 	day = true
-	color = dayColor
+	
+	var tween = create_tween()
+	tween.tween_property(self, "color", dayColor, 2)
+	await tween.finished
 	itsDay.emit()
 	
 func set_night() -> void:
 	day = false
-	color = nightColor
+	
+	var tween = create_tween()
+	tween.tween_property(self, "color", nightColor, 2)
+	await tween.finished
 	itsNight.emit()
 
 func toggle_time() -> void:
