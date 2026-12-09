@@ -13,7 +13,6 @@ config_version=5
 config/name="Tree of Life"
 run/main_scene="uid://bf5r7aq8vxdiy"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://Assets/icon.svg"
 
 [display]
 
