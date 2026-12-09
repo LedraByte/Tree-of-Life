@@ -3,6 +3,7 @@ extends CharacterBody2D
 var health: float = 100
 var speed: float = 300
 var direction: Vector2 = Vector2.UP
+var state: states
 enum states {
 	MOVING,
 	ATTACKING
@@ -18,18 +19,15 @@ func updateDir() -> void:
 	direction = distance.normalized()
 
 func _physics_process(delta: float) -> void:
-	updateDir()
-	velocity = direction * speed
-	move_and_slide()
+	if state == states.MOVING:
+		updateDir()
+		velocity = direction * speed
+		move_and_slide()
 
 
 func _on_detection_area_area_entered(area: Area2D) -> void:
-	print("something touched my hands!")
+	state = states.ATTACKING
 
 
 func _on_detection_area_area_exited(area: Area2D) -> void:
-	print("its no longer touching my hands!")
-
-
-func _on_timer_timeout() -> void:
-	self.global_position += Vector2(0, 100)
+	state = states.MOVING
