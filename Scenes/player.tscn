@@ -1,51 +1,51 @@
 [gd_scene format=3 uid="uid://dm7p3131i0dv7"]
 
-[ext_resource type="Script" uid="uid://bilj21lkpi2b1" path="res://Scenes/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://baru7mmktvj6f" path="res://Assets/east walk.png" id="2_6t5aa"]
-[ext_resource type="Texture2D" uid="uid://c7b1yf820dr0q" path="res://Assets/South Idle.png" id="3_vgqql"]
-[ext_resource type="Texture2D" uid="uid://dc4cqtyurw1f3" path="res://Assets/South walk.png" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://bilj21lkpi2b1" path="res://Scripts/player.gd" id="1_jcea2"]
+[ext_resource type="Texture2D" uid="uid://baru7mmktvj6f" path="res://Assets/main/player/east walk.png" id="2_l3cwt"]
+[ext_resource type="Texture2D" uid="uid://c7b1yf820dr0q" path="res://Assets/main/player/South Idle.png" id="3_uwfu8"]
+[ext_resource type="Texture2D" uid="uid://dc4cqtyurw1f3" path="res://Assets/main/player/South walk.png" id="4_tnia3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7nmgc"]
 size = Vector2(36, 93)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
-atlas = ExtResource("2_6t5aa")
+atlas = ExtResource("2_l3cwt")
 region = Rect2(0, 0, 2160, 4320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
-atlas = ExtResource("2_6t5aa")
+atlas = ExtResource("2_l3cwt")
 region = Rect2(0, 4320, 2160, 4320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
-atlas = ExtResource("2_6t5aa")
+atlas = ExtResource("2_l3cwt")
 region = Rect2(2160, 0, 2160, 4320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8erm5"]
-atlas = ExtResource("2_6t5aa")
+atlas = ExtResource("2_l3cwt")
 region = Rect2(2160, 4320, 2160, 4320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f1ek2"]
-atlas = ExtResource("3_vgqql")
+atlas = ExtResource("3_uwfu8")
 region = Rect2(0, 0, 2160, 4320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tx1dd"]
-atlas = ExtResource("3_vgqql")
+atlas = ExtResource("3_uwfu8")
 region = Rect2(0, 4320, 2160, 4320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gymyn"]
-atlas = ExtResource("3_vgqql")
+atlas = ExtResource("3_uwfu8")
 region = Rect2(2160, 0, 2160, 4320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pu2lt"]
-atlas = ExtResource("4_vgqql")
+atlas = ExtResource("4_tnia3")
 region = Rect2(0, 0, 2160, 4320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7dp3o"]
-atlas = ExtResource("4_vgqql")
+atlas = ExtResource("4_tnia3")
 region = Rect2(2160, 0, 2160, 4320)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ukyrk"]
-atlas = ExtResource("4_vgqql")
+atlas = ExtResource("4_tnia3")
 region = Rect2(0, 4320, 2160, 4320)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7nmgc"]
@@ -100,7 +100,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=39196968]
-script = ExtResource("1_cvnsp")
+script = ExtResource("1_jcea2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2008683302]
 position = Vector2(-2, 23.5)
@@ -111,4 +111,4 @@ position = Vector2(-9.536743e-07, 0)
 scale = Vector2(0.072222225, 0.07222224)
 sprite_frames = SubResource("SpriteFrames_7nmgc")
 animation = &"south_walk"
-frame_progress = 0.9368789
+frame_progress = 0.53824145

@@ -1,17 +1,20 @@
 [gd_scene format=3 uid="uid://bf5r7aq8vxdiy"]
 
-[ext_resource type="Texture2D" uid="uid://prqsp3so6y3v" path="res://Assets/kenney_tiny-farm/Sample.png" id="1_a02cp"]
-[ext_resource type="Script" uid="uid://btsdixkstikmf" path="res://Scenes/world.gd" id="1_go701"]
-[ext_resource type="PackedScene" uid="uid://dm7p3131i0dv7" path="res://Scenes/player.tscn" id="3_5a7ea"]
+[ext_resource type="Script" uid="uid://btsdixkstikmf" path="res://Scripts/world.gd" id="1_go701"]
+[ext_resource type="PackedScene" uid="uid://cgahcs40dry7d" path="res://Scenes/tree.tscn" id="3_5a7ea"]
+[ext_resource type="Script" uid="uid://c1f0sp3jtufid" path="res://Scripts/day_night.gd" id="4_8j60k"]
+[ext_resource type="PackedScene" uid="uid://c6w7fjdt3mbdm" path="res://Scenes/zombie.tscn" id="4_fo5ed"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5a7ea"]
+load_path = "res://.godot/imported/Grass.png-388c6434b6c314dae2f1f448062eea69.ctex"
 
 [node name="World" type="Node2D" unique_id=1198355388]
 script = ExtResource("1_go701")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=365400853]
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=774787822]
 visible = false
-position = Vector2(919, 539)
-scale = Vector2(1.8039216, 1.9582524)
-texture = ExtResource("1_a02cp")
+position = Vector2(868, 543)
+texture = SubResource("CompressedTexture2D_5a7ea")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1069492162]
 offset_left = -4.0
@@ -20,6 +23,16 @@ offset_right = 36.0
 offset_bottom = 37.0
 scale = Vector2(48.4, 27.84)
 
-[node name="Player" parent="." unique_id=39196968 instance=ExtResource("3_5a7ea")]
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=389248888]
 position = Vector2(302, 171)
 scale = Vector2(2.4, 2.4)
+script = ExtResource("4_8j60k")
+
+[node name="Entities" type="Node2D" parent="." unique_id=762395101]
+
+[node name="Tree" parent="." unique_id=1497681995 instance=ExtResource("3_5a7ea")]
+position = Vector2(952, 277.00003)
+scale = Vector2(3.435, 3.435)
+
+[node name="zombie" parent="." unique_id=1093243137 instance=ExtResource("4_fo5ed")]
+position = Vector2(949, 794)
