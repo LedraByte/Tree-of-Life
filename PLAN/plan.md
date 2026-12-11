@@ -32,11 +32,12 @@
 [ ] Integration
 	[ ] Crops grows relevant to the day night cycle
 	[ ] Day night cycle changes to day based on the zombie waves status
-[ ] UI
+[ ] UI & AUDIO
 	[ ] Starting menu
 	[ ] Defeat and Victory screen
 	[ ] Upgrade tree purity level option with proper level display, next level requirements, level up buttons and stuff
 	[ ] Crops currently owned by player
+	[ ] ALL AUDIO
 [ ] Game States
 	[ ] Ongoing
 	[ ] Victory
@@ -74,4 +75,11 @@
 [ ] Implement defeat and victory screens and program their conditional triggers
 [ ] Implement the final victory cutscene if any and return players to main menu after a short message that the game has ended.
 
-# PHASE 5: FINAL POLISH, FINE TUNING, AND BUG FIXING IF APPLICABLE
+# PHASE 5: THE AUDIO
+[ ] Implement harvesting, watering, planting audios
+[ ] Implement zombie audio, spawning audio, attacking audio, hit audio, death audio
+[ ] Implement tree attack audio, level up audio, each ability audio for tree, hit audio, death audio
+[ ] Implement victory audio, defeat audio, final cutscene audio
+[ ] Implement ambient music or audio if any
+
+# PHASE 6: FINAL POLISH, FINE TUNING, OPTIMIZATION, AND BUG FIXING IF APPLICABLE
