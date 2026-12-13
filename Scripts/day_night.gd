@@ -1,7 +1,7 @@
 extends CanvasModulate
 
 var dayColor: Color = Color(1, 1, 1)
-var nightColor: Color = Color(0.0, 0.347, 0.782, 1.0)
+var nightColor: Color = Color(0.022, 0.114, 0.267, 1.0)
 var day: bool = true
 signal itsNight
 signal itsDay
@@ -30,5 +30,5 @@ func toggle_time() -> void:
 		set_day()
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("right"):
+	if Input.is_action_just_pressed("endDay"):
 		toggle_time()
