@@ -18,7 +18,18 @@ var currentState: playerState = playerState.IDLE
 var stateLock: bool = false
 var currentFacing: Vector2 = Vector2.DOWN
 @onready var anim := $AnimatedSprite2D
-var plant_allowed: bool = false
+var plant_state
+
+
+func update_plant_state() -> void:
+	plant_state = Global.planting_mode
+	if plant_state == "planting":
+		plantMode = plantModes.PLANT
+	elif plant_state == "watering":
+		plantMode = plantModes.WATER
+	elif plant_state == "harvesting":
+		plantMode = plantModes.HARVEST
+
 
 func updateFacing(dir: Vector2) -> void:
 	if dir.y > 0:
@@ -35,14 +46,12 @@ func stateMachine(direction: Vector2) -> void:
 		currentState = playerState.IDLE
 	elif not stateLock:
 		currentState = playerState.RUNNING
-	if Input.is_action_just_pressed("interact") and plant_allowed:
+	if Global.farming and Global.plant_legal:
 		if plantMode == plantModes.PLANT:
 			currentState = playerState.PLANTING
-			plantMode = plantModes.WATER
 			stateLock = true
 		elif plantMode == plantModes.WATER:
-			# TODO: Update current state
-			plantMode = plantModes.HARVEST
+			currentState = playerState.WATERING
 			stateLock = true
 		elif plantMode == plantModes.HARVEST:
 			currentState = playerState.HARVESTING
@@ -79,14 +88,17 @@ func animationHandler() -> void:
 				anim.play("north_walk")
 				anim.offset = Vector2(0, 20)
 				anim.scale = Vector2(0.48, 0.48)
-	elif currentState == playerState.PLANTING:
+	elif Global.farming and plantMode == plantModes.PLANT and not stateLock:
 		anim.flip_h = false
 		anim.play("plant")
 		anim.offset = Vector2(0, 83)
 		anim.scale = Vector2(0.7, 0.7)
 		await anim.animation_finished
 		stateLock = false
-	elif currentState == playerState.WATERING:
+		Global.farming = false
+		plantMode = plantModes.WATER
+		Global.planting_mode = "watering"
+	elif Global.farming and plantMode == plantModes.HARVEST and not stateLock:
 		anim.flip_h = false
 		anim.stop()
 		anim.play("harvest")
@@ -94,17 +106,24 @@ func animationHandler() -> void:
 		anim.scale = Vector2(0.7, 0.7)
 		await anim.animation_finished
 		stateLock = false
-	elif currentState == playerState.HARVESTING:
+		Global.farming = false
+		plantMode = plantModes.PLANT
+		Global.planting_mode = "planting"
+	elif Global.farming and plantMode == plantModes.WATER and not stateLock:
 		anim.flip_h = false
 		anim.play("harvest")
 		anim.offset = Vector2(0, 83)
 		anim.scale = Vector2(0.7, 0.7)
 		await anim.animation_finished
 		stateLock = false
+		Global.farming = false
+		plantMode = plantModes.HARVEST
+		Global.planting_mode = "harvesting"
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")
 	updateFacing(direction)
+	update_plant_state()
 	stateMachine(direction)
 	animationHandler()
 	if not stateLock:
@@ -112,11 +131,3 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity = Vector2.ZERO
 	move_and_slide()
-
-
-func _on_planting_zone_body_entered(body: Node2D) -> void:
-	plant_allowed = true
-
-
-func _on_planting_zone_body_exited(body: Node2D) -> void:
-	plant_allowed = false

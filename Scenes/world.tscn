@@ -419,6 +419,10 @@ position = Vector2(0, 40)
 scale = Vector2(55, 35)
 shape = SubResource("RectangleShape2D_iwtb6")
 
+[node name="Timer" type="Timer" parent="World/Crops" unique_id=815152016]
+wait_time = 3.0
+one_shot = true
+
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=389248888]
 script = ExtResource("4_8j60k")
 
@@ -455,3 +459,4 @@ position_smoothing_speed = 20.0
 [connection signal="body_entered" from="World/Crops/PlantingZone" to="Player" method="_on_planting_zone_body_entered"]
 [connection signal="body_exited" from="World/Crops/PlantingZone" to="." method="_on_planting_zone_body_exited"]
 [connection signal="body_exited" from="World/Crops/PlantingZone" to="Player" method="_on_planting_zone_body_exited"]
+[connection signal="timeout" from="World/Crops/Timer" to="." method="_on_timer_timeout"]

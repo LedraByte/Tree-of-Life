@@ -16,7 +16,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
-World="*uid://btsdixkstikmf"
+Global="*uid://cjvxvilj7xtun"
 
 [display]
 
