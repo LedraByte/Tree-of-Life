@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7b1yf820dr0q"
-path="res://.godot/imported/South Idle.png-4e4dfec29d59c757254fce0d71d51689.ctex"
+uid="uid://b0hwlov4o4bdp"
+path="res://.godot/imported/Planting_rescaled.png-cd47edd385b41a7dcce6bd781d851ab2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/main/player/South Idle.png"
-dest_files=["res://.godot/imported/South Idle.png-4e4dfec29d59c757254fce0d71d51689.ctex"]
+source_file="res://Assets/main/player/Planting_rescaled.png"
+dest_files=["res://.godot/imported/Planting_rescaled.png-cd47edd385b41a7dcce6bd781d851ab2.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://baru7mmktvj6f"
-path="res://.godot/imported/east walk.png-05d9086a54d9ed1cfafe909386a223d6.ctex"
+uid="uid://cy3tf886xosqj"
+path="res://.godot/imported/TreeOfLife.png-37a8fd1aab24ba76ed0d840adcaaa84f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/main/player/east walk.png"
-dest_files=["res://.godot/imported/east walk.png-05d9086a54d9ed1cfafe909386a223d6.ctex"]
+source_file="res://treeOfLifeWeb/TreeOfLife.png"
+dest_files=["res://.godot/imported/TreeOfLife.png-37a8fd1aab24ba76ed0d840adcaaa84f.ctex"]
 
 [params]
 
