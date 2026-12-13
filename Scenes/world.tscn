@@ -1,29 +1,426 @@
 [gd_scene format=3 uid="uid://bf5r7aq8vxdiy"]
 
 [ext_resource type="Script" uid="uid://btsdixkstikmf" path="res://Scripts/world.gd" id="1_go701"]
+[ext_resource type="Texture2D" uid="uid://dn4q680wbh4qc" path="res://Assets/main/environment/ProperlyScaled/WORLD_RESCALED.png" id="2_o06y3"]
+[ext_resource type="Texture2D" uid="uid://2d8l0r6js1v7" path="res://Assets/main/environment/ProperlyScaled/Fences/Fences1.png" id="3_0fj1v"]
 [ext_resource type="PackedScene" uid="uid://cgahcs40dry7d" path="res://Scenes/tree.tscn" id="3_5a7ea"]
 [ext_resource type="Script" uid="uid://dsw0p7f7vvyss" path="res://Scripts/zombies.gd" id="4_5ukr8"]
 [ext_resource type="Script" uid="uid://c1f0sp3jtufid" path="res://Scripts/day_night.gd" id="4_8j60k"]
 [ext_resource type="PackedScene" uid="uid://c6w7fjdt3mbdm" path="res://Scenes/zombie.tscn" id="4_fo5ed"]
+[ext_resource type="Texture2D" uid="uid://dl2glfwyqrbfl" path="res://Assets/main/environment/ProperlyScaled/Fences/Fences2.png" id="5_7yui6"]
+[ext_resource type="Texture2D" uid="uid://di8f6r6alf8cj" path="res://Assets/main/environment/ProperlyScaled/Crops.png" id="5_ikia7"]
 [ext_resource type="PackedScene" uid="uid://dm7p3131i0dv7" path="res://Scenes/player.tscn" id="6_5ukr8"]
+[ext_resource type="Texture2D" uid="uid://dhgwe0euvh4pc" path="res://Assets/main/environment/ProperlyScaled/Wet Crops.png" id="6_7yui6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nmgc"]
+size = Vector2(38.28596, 20.466938)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o06y3"]
+size = Vector2(6.380993, 4.1709366)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k7acu"]
+size = Vector2(2.6818655, 2.027246)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wl6ik"]
+size = Vector2(22.793736, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5v1tr"]
+size = Vector2(22.793736, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0fj1v"]
+size = Vector2(22.793736, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iwtb6"]
 
 [node name="World" type="Node2D" unique_id=1198355388]
 script = ExtResource("1_go701")
+metadata/_edit_horizontal_guides_ = [42.0]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1069492162]
-offset_left = -4.0
-offset_top = -3.0
-offset_right = 36.0
-offset_bottom = 37.0
-scale = Vector2(48.4, 27.84)
+[node name="World" type="StaticBody2D" parent="." unique_id=1775905382]
+collision_layer = 16
+collision_mask = 4
+metadata/_edit_lock_ = true
+
+[node name="WorldMap" type="Sprite2D" parent="World" unique_id=1304901740]
+position = Vector2(568.00006, 568.00006)
+scale = Vector2(0.2835, 0.28349993)
+texture = ExtResource("2_o06y3")
+metadata/_edit_lock_ = true
+
+[node name="Fences4" type="Node2D" parent="World" unique_id=2079521779]
+light_mask = 8
+visibility_layer = 8
+y_sort_enabled = true
+position = Vector2(-1, -288)
+
+[node name="Fences1_1" type="Sprite2D" parent="World/Fences4" unique_id=972330270]
+position = Vector2(212.99998, 640)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_2" type="Sprite2D" parent="World/Fences4" unique_id=750144738]
+position = Vector2(256, 640)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_3" type="Sprite2D" parent="World/Fences4" unique_id=1290791396]
+position = Vector2(298, 640)
+scale = Vector2(0.085299455, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_4" type="Sprite2D" parent="World/Fences4" unique_id=2090404225]
+position = Vector2(327.00003, 640)
+scale = Vector2(0.085299455, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_5" type="Sprite2D" parent="World/Fences4" unique_id=1342271264]
+position = Vector2(846.99994, 638)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+flip_h = true
+
+[node name="Fences1_6" type="Sprite2D" parent="World/Fences4" unique_id=1960863602]
+position = Vector2(889.9564, 638)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("3_0fj1v")
+flip_h = true
+
+[node name="Fences1_7" type="Sprite2D" parent="World/Fences4" unique_id=328468941]
+position = Vector2(931.9564, 638)
+scale = Vector2(0.085299455, 0.08695652)
+texture = ExtResource("3_0fj1v")
+flip_h = true
+
+[node name="Fences2" type="Node2D" parent="World" unique_id=346240248]
+light_mask = 8
+visibility_layer = 8
+y_sort_enabled = true
+
+[node name="Fences2_6" type="Sprite2D" parent="World/Fences2" unique_id=296733638]
+position = Vector2(189.26086, 362)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_7" type="Sprite2D" parent="World/Fences2" unique_id=1343567773]
+position = Vector2(189.2609, 384)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+flip_h = true
+
+[node name="Fences2_8" type="Sprite2D" parent="World/Fences2" unique_id=1514608140]
+position = Vector2(189.2609, 404)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_9" type="Sprite2D" parent="World/Fences2" unique_id=759110250]
+position = Vector2(190.26088, 423)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_10" type="Sprite2D" parent="World/Fences2" unique_id=2081417908]
+position = Vector2(189.26086, 443)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_11" type="Sprite2D" parent="World/Fences2" unique_id=273532740]
+position = Vector2(189.2609, 465)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+flip_h = true
+
+[node name="Fences2_12" type="Sprite2D" parent="World/Fences2" unique_id=1411391036]
+position = Vector2(189.2609, 485)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_13" type="Sprite2D" parent="World/Fences2" unique_id=1584662080]
+position = Vector2(190.26088, 503)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_14" type="Sprite2D" parent="World/Fences2" unique_id=1063554222]
+position = Vector2(189.26086, 523)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_15" type="Sprite2D" parent="World/Fences2" unique_id=709285745]
+position = Vector2(189.2609, 545)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+flip_h = true
+
+[node name="Fences2_16" type="Sprite2D" parent="World/Fences2" unique_id=1982188019]
+position = Vector2(189.2609, 565)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_17" type="Sprite2D" parent="World/Fences2" unique_id=661552470]
+position = Vector2(190.26088, 569)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_18" type="Sprite2D" parent="World/Fences2" unique_id=1901105925]
+position = Vector2(189.26086, 589)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_19" type="Sprite2D" parent="World/Fences2" unique_id=1223819885]
+position = Vector2(189.2609, 611)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+flip_h = true
+
+[node name="Fences2_20" type="Sprite2D" parent="World/Fences2" unique_id=1410946448]
+position = Vector2(189.2609, 631)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences3" type="Node2D" parent="World" unique_id=1369272289]
+light_mask = 8
+visibility_layer = 8
+y_sort_enabled = true
+position = Vector2(760, -2.9999995)
+rotation = -0.015176696
+
+[node name="Fences2_6" type="Sprite2D" parent="World/Fences3" unique_id=474948767]
+position = Vector2(189.26086, 362)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_7" type="Sprite2D" parent="World/Fences3" unique_id=407770757]
+position = Vector2(189.2609, 384)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+flip_h = true
+
+[node name="Fences2_8" type="Sprite2D" parent="World/Fences3" unique_id=2024827371]
+position = Vector2(189.2609, 404)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_9" type="Sprite2D" parent="World/Fences3" unique_id=1223223035]
+position = Vector2(190.26088, 423)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_10" type="Sprite2D" parent="World/Fences3" unique_id=565533341]
+position = Vector2(189.26086, 443)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_11" type="Sprite2D" parent="World/Fences3" unique_id=556513085]
+position = Vector2(189.2609, 465)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+flip_h = true
+
+[node name="Fences2_12" type="Sprite2D" parent="World/Fences3" unique_id=191440669]
+position = Vector2(189.2609, 485)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_13" type="Sprite2D" parent="World/Fences3" unique_id=16593963]
+position = Vector2(190.26088, 503)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_14" type="Sprite2D" parent="World/Fences3" unique_id=1104514974]
+position = Vector2(189.26086, 523)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_15" type="Sprite2D" parent="World/Fences3" unique_id=25228779]
+position = Vector2(189.2609, 545)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+flip_h = true
+
+[node name="Fences2_16" type="Sprite2D" parent="World/Fences3" unique_id=551867775]
+position = Vector2(189.2609, 565)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_17" type="Sprite2D" parent="World/Fences3" unique_id=2033148037]
+position = Vector2(190.26088, 569)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_18" type="Sprite2D" parent="World/Fences3" unique_id=252194040]
+position = Vector2(189.26086, 589)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences2_19" type="Sprite2D" parent="World/Fences3" unique_id=462829671]
+position = Vector2(189.2609, 611)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("5_7yui6")
+flip_h = true
+
+[node name="Fences2_20" type="Sprite2D" parent="World/Fences3" unique_id=560521708]
+position = Vector2(189.2609, 631)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("5_7yui6")
+
+[node name="Fences1" type="Node2D" parent="World" unique_id=180080281]
+light_mask = 8
+visibility_layer = 8
+z_index = 1
+y_sort_enabled = true
+
+[node name="Fences1_1" type="Sprite2D" parent="World/Fences1" unique_id=1840415860]
+position = Vector2(207.99998, 641)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_2" type="Sprite2D" parent="World/Fences1" unique_id=175579466]
+position = Vector2(252.99998, 640)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_3" type="Sprite2D" parent="World/Fences1" unique_id=287905540]
+position = Vector2(298.9565, 640)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_4" type="Sprite2D" parent="World/Fences1" unique_id=1633496759]
+position = Vector2(343.9565, 639)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_5" type="Sprite2D" parent="World/Fences1" unique_id=1376342108]
+position = Vector2(389.95654, 639)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_6" type="Sprite2D" parent="World/Fences1" unique_id=1042996796]
+position = Vector2(434.9565, 638)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_7" type="Sprite2D" parent="World/Fences1" unique_id=1306876847]
+position = Vector2(480.91306, 638)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_8" type="Sprite2D" parent="World/Fences1" unique_id=1186421373]
+position = Vector2(525.913, 637)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_9" type="Sprite2D" parent="World/Fences1" unique_id=2135248012]
+position = Vector2(571.95654, 637)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_10" type="Sprite2D" parent="World/Fences1" unique_id=174999660]
+position = Vector2(616.9565, 636)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_11" type="Sprite2D" parent="World/Fences1" unique_id=72106463]
+position = Vector2(662.913, 636)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_12" type="Sprite2D" parent="World/Fences1" unique_id=151702886]
+position = Vector2(707.91296, 635)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_13" type="Sprite2D" parent="World/Fences1" unique_id=2095327705]
+position = Vector2(753.95654, 635)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_14" type="Sprite2D" parent="World/Fences1" unique_id=531295175]
+position = Vector2(798.9565, 634)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_15" type="Sprite2D" parent="World/Fences1" unique_id=1522322589]
+position = Vector2(844.9131, 634)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_16" type="Sprite2D" parent="World/Fences1" unique_id=484184847]
+position = Vector2(889.91296, 633)
+scale = Vector2(0.08695649, 0.08695653)
+texture = ExtResource("3_0fj1v")
+
+[node name="Fences1_17" type="Sprite2D" parent="World/Fences1" unique_id=493943505]
+position = Vector2(935.95654, 633)
+scale = Vector2(0.086956486, 0.08695652)
+texture = ExtResource("3_0fj1v")
+
+[node name="house1" type="CollisionShape2D" parent="World" unique_id=1245878524]
+visible = false
+position = Vector2(588, 262.25284)
+scale = Vector2(21.626724, 9.649432)
+shape = SubResource("RectangleShape2D_7nmgc")
+
+[node name="house2" type="CollisionShape2D" parent="World" unique_id=625342881]
+visible = false
+position = Vector2(582, 374.8764)
+scale = Vector2(21.626724, 9.649432)
+shape = SubResource("RectangleShape2D_o06y3")
+
+[node name="house3" type="CollisionShape2D" parent="World" unique_id=322441613]
+visible = false
+position = Vector2(582, 401.2191)
+scale = Vector2(21.626724, 9.649432)
+shape = SubResource("RectangleShape2D_k7acu")
+
+[node name="playerBound1" type="CollisionShape2D" parent="World" unique_id=1729157354]
+visible = false
+position = Vector2(606, 747.00006)
+rotation = 3.1301649
+scale = Vector2(54.245304, -10.083308)
+shape = SubResource("RectangleShape2D_wl6ik")
+
+[node name="playerBound2" type="CollisionShape2D" parent="World" unique_id=1243250623]
+visible = false
+position = Vector2(642.00006, 161)
+rotation = 3.1279473
+scale = Vector2(54.245304, -10.083308)
+shape = SubResource("RectangleShape2D_5v1tr")
+
+[node name="playerBound3" type="CollisionShape2D" parent="World" unique_id=1886313095]
+visible = false
+position = Vector2(1051.9999, 347)
+rotation = 4.70327
+scale = Vector2(54.245304, -10.083308)
+shape = SubResource("RectangleShape2D_0fj1v")
+
+[node name="playerBound4" type="CollisionShape2D" parent="World" unique_id=291838899]
+visible = false
+position = Vector2(94.00001, 338.00006)
+rotation = 4.714448
+scale = Vector2(54.245304, -10.083308)
+shape = SubResource("RectangleShape2D_0fj1v")
+
+[node name="Crops" type="Node2D" parent="World" unique_id=1455296788]
+position = Vector2(329, 483)
+scale = Vector2(0.15, 0.15)
+
+[node name="CropsUnwatered" type="Sprite2D" parent="World/Crops" unique_id=2106493869]
+visible = false
+texture = ExtResource("5_ikia7")
+
+[node name="CropsWatered" type="Sprite2D" parent="World/Crops" unique_id=1228974015]
+visible = false
+texture = ExtResource("6_7yui6")
+
+[node name="PlantingZone" type="Area2D" parent="World/Crops" unique_id=676539625]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Crops/PlantingZone" unique_id=2121448850]
+position = Vector2(0, 40)
+scale = Vector2(55, 35)
+shape = SubResource("RectangleShape2D_iwtb6")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=389248888]
-position = Vector2(302, 171)
-scale = Vector2(2.4, 2.4)
 script = ExtResource("4_8j60k")
-
-[node name="Entities" type="Node2D" parent="." unique_id=762395101]
-visible = false
 
 [node name="Tree" parent="." unique_id=1497681995 instance=ExtResource("3_5a7ea")]
 visible = false
@@ -39,5 +436,22 @@ script = ExtResource("4_5ukr8")
 visible = false
 
 [node name="Player" parent="." unique_id=39196968 instance=ExtResource("6_5ukr8")]
-position = Vector2(1012, 566)
-scale = Vector2(0.3130175, 0.3130175)
+position = Vector2(576, 464)
+scale = Vector2(0.07, 0.07)
+collision_layer = 4
+collision_mask = 16
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1811889632]
+zoom = Vector2(3, 3)
+process_callback = 0
+limit_left = 85
+limit_top = 42
+limit_right = 1056
+limit_bottom = 1080
+position_smoothing_enabled = true
+position_smoothing_speed = 20.0
+
+[connection signal="body_entered" from="World/Crops/PlantingZone" to="." method="_on_planting_zone_body_entered"]
+[connection signal="body_entered" from="World/Crops/PlantingZone" to="Player" method="_on_planting_zone_body_entered"]
+[connection signal="body_exited" from="World/Crops/PlantingZone" to="." method="_on_planting_zone_body_exited"]
+[connection signal="body_exited" from="World/Crops/PlantingZone" to="Player" method="_on_planting_zone_body_exited"]

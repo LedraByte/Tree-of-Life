@@ -14,7 +14,8 @@ func set_day() -> void:
 	tween.tween_property(self, "color", dayColor, 2)
 	await tween.finished
 	itsDay.emit()
-	
+
+
 func set_night() -> void:
 	day = false
 	
@@ -23,11 +24,13 @@ func set_night() -> void:
 	await tween.finished
 	itsNight.emit()
 
+
 func toggle_time() -> void:
 	if day:
 		set_night()
 	else:
 		set_day()
+
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("endDay"):
