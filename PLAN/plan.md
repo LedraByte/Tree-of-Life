@@ -47,13 +47,13 @@
 ---
 
 # PHASE 1: BASIC MECHANICS AND VISUALS
-[ ] Player movement
+[x] Player movement
 [ ] All animations (including planting, implementation later)
 [ ] Environment setup
 [x] Zombie tree interaction setup, basic attacks only for now
 	[x] Zombie attacks
 	[x] Tree gas attacks
-[ ] Day night cycle works, no fixed conditional implementation, map to hotkey for now
+[x] Day night cycle works, no fixed conditional implementation, map to hotkey for now
 
 # PHASE 2: FARMING IMPLEMENTATION
 [ ] Functionalize farmland
