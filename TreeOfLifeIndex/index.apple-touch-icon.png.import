@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy3tf886xosqj"
-path="res://.godot/imported/TreeOfLife.png-37a8fd1aab24ba76ed0d840adcaaa84f.ctex"
+uid="uid://dy23nljtoncc"
+path="res://.godot/imported/index.apple-touch-icon.png-6e82e1d6bec522efd635370d115e5880.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://treeOfLifeWeb/TreeOfLife.png"
-dest_files=["res://.godot/imported/TreeOfLife.png-37a8fd1aab24ba76ed0d840adcaaa84f.ctex"]
+source_file="res://TreeOfLifeIndex/index.apple-touch-icon.png"
+dest_files=["res://.godot/imported/index.apple-touch-icon.png-6e82e1d6bec522efd635370d115e5880.ctex"]
 
 [params]
 

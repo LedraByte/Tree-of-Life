@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rbw0t84ctyed"
-path="res://.godot/imported/TreeOfLife.icon.png-8e73396450e7c25ed26eaa269e3dbc3d.ctex"
+uid="uid://cip3tbr53u8bt"
+path="res://.godot/imported/index.icon.png-3f3d1a86c565e13bbe65472af63a4d2d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://treeOfLifeWeb/TreeOfLife.icon.png"
-dest_files=["res://.godot/imported/TreeOfLife.icon.png-8e73396450e7c25ed26eaa269e3dbc3d.ctex"]
+source_file="res://TreeOfLifeIndex/index.icon.png"
+dest_files=["res://.godot/imported/index.icon.png-3f3d1a86c565e13bbe65472af63a4d2d.ctex"]
 
 [params]
 
