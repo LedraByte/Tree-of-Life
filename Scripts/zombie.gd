@@ -3,9 +3,8 @@ extends CharacterBody2D
 var health: float = 100
 var speed: float = 300
 var direction: Vector2 = Vector2.UP
-var state: states
 var can_attack: bool = true
-var dmg: float = 100
+var dmg: float = 50
 @onready var cooldown: Timer = $Cooldown
 @onready var self_destruct: Timer = $SelfDestruct
 var self_destruct_initiated: bool = false
@@ -14,6 +13,7 @@ enum states {
 	ATTACKING,
 	GAMEOVER
 }
+var state: states = states.MOVING
 var state_lock: bool = false
 var target: Node2D
 var atk_target: Node2D
@@ -25,8 +25,9 @@ func die() -> void:
 
 func take_dmg(dmg: float) -> void:
 	health = max(health - dmg, 0)
-	if health == 0:
+	if health <= 0:
 		die()
+		print("Zombie ded")
 
 
 func set_target(target: Node2D) -> void:
@@ -46,7 +47,6 @@ func update_dir() -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	print(state)
 	if state == states.MOVING:
 		update_dir()
 		velocity = direction * speed
@@ -73,7 +73,7 @@ func _on_detection_area_area_entered(area: Area2D) -> void:
 		state = states.ATTACKING
 
 
-func _on_detection_area_area_exited(area: Area2D) -> void:
+func _on_detection_area_area_exited(_area: Area2D) -> void:
 	atk_target = null
 	if not state_lock:
 		state = states.MOVING

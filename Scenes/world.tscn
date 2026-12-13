@@ -6,18 +6,11 @@
 [ext_resource type="Script" uid="uid://c1f0sp3jtufid" path="res://Scripts/day_night.gd" id="4_8j60k"]
 [ext_resource type="PackedScene" uid="uid://c6w7fjdt3mbdm" path="res://Scenes/zombie.tscn" id="4_fo5ed"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5a7ea"]
-load_path = "res://.godot/imported/Grass.png-388c6434b6c314dae2f1f448062eea69.ctex"
-
 [node name="World" type="Node2D" unique_id=1198355388]
 script = ExtResource("1_go701")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=774787822]
-visible = false
-position = Vector2(868, 543)
-texture = SubResource("CompressedTexture2D_5a7ea")
-
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1069492162]
+visible = false
 offset_left = -4.0
 offset_top = -3.0
 offset_right = 36.0

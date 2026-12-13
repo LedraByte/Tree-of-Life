@@ -51,6 +51,7 @@
 [ ] All animations (including planting, implementation later)
 [ ] Environment setup
 [ ] Zombie tree interaction setup, basic attacks only for now
+	[ ] Zombie attacks
 [ ] Day night cycle works, no fixed conditional implementation, map to hotkey for now
 
 # PHASE 2: FARMING IMPLEMENTATION
@@ -83,3 +84,6 @@
 [ ] Implement ambient music or audio if any
 
 # PHASE 6: FINAL POLISH, FINE TUNING, OPTIMIZATION, AND BUG FIXING IF APPLICABLE
+[ ] Fine tuning values
+[ ] Optimization if applicable
+[ ] Finalize artwork, update credits.txt
