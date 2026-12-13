@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm1ee3m4kukrp"
-path="res://.godot/imported/South Walk.png-07b80c4a8483b6154f35c66e9be59068.ctex"
+path="res://.godot/imported/South walk.png-e2148846210016950f4e76970f444c6c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/main/player/South Walk.png"
-dest_files=["res://.godot/imported/South Walk.png-07b80c4a8483b6154f35c66e9be59068.ctex"]
+source_file="res://Assets/main/player/South walk.png"
+dest_files=["res://.godot/imported/South walk.png-e2148846210016950f4e76970f444c6c.ctex"]
 
 [params]
 
