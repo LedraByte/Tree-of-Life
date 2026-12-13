@@ -14,8 +14,30 @@ script = ExtResource("1_fccik")
 
 [node name="Health" type="Label" parent="." unique_id=686671530]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 58.0
+offset_bottom = 35.0
 theme_override_fonts/font = ExtResource("1_e0onf")
-theme_override_font_sizes/font_size = 250
+theme_override_font_sizes/font_size = 20
+text = "asd"
+
+[node name="XP" type="Label" parent="." unique_id=1783864542]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 58.0
+offset_bottom = 71.0
+theme_override_fonts/font = ExtResource("1_e0onf")
+theme_override_font_sizes/font_size = 20
+text = "asd"
+
+[node name="Level" type="Label" parent="." unique_id=1564437143]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 89.0
+offset_right = 58.0
+offset_bottom = 112.0
+theme_override_fonts/font = ExtResource("1_e0onf")
+theme_override_font_sizes/font_size = 20
 text = "asd"

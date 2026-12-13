@@ -8,4 +8,4 @@ var harvest_legal: bool = false
 var xp: float = 0
 var level_req: float = 10
 var tree_level: int = 1
-var tree_life: float
+var tree_life: float = 1000

@@ -12,6 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://dm7p3131i0dv7" path="res://Scenes/player.tscn" id="6_5ukr8"]
 [ext_resource type="Texture2D" uid="uid://dhgwe0euvh4pc" path="res://Assets/main/environment/ProperlyScaled/Wet Crops.png" id="6_7yui6"]
 [ext_resource type="PackedScene" uid="uid://b06v50xhq7yeb" path="res://Scenes/hud.tscn" id="12_7yui6"]
+[ext_resource type="PackedScene" uid="uid://d2nev7u3rc1mt" path="res://Scenes/defeat.tscn" id="13_e0ngr"]
+[ext_resource type="Script" uid="uid://ci31q6elq3ih1" path="res://Scripts/end_screens.gd" id="13_kn0ld"]
+[ext_resource type="PackedScene" uid="uid://duwrh5hbryala" path="res://Scenes/Victory.tscn" id="14_kn0ld"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7nmgc"]
 size = Vector2(38.28596, 20.466938)
@@ -440,6 +443,18 @@ script = ExtResource("4_5ukr8")
 position = Vector2(-387, 129)
 scale = Vector2(0.4, 0.4)
 
+[node name="Spawn1" type="Marker2D" parent="Zombies" unique_id=672374882]
+position = Vector2(-271, 253)
+
+[node name="Spawn2" type="Marker2D" parent="Zombies" unique_id=1754752867]
+position = Vector2(-395, 251)
+
+[node name="Spawn3" type="Marker2D" parent="Zombies" unique_id=525819164]
+position = Vector2(-510, 253)
+
+[node name="Spawn4" type="Marker2D" parent="Zombies" unique_id=1550759838]
+position = Vector2(-608, 252)
+
 [node name="Player" parent="." unique_id=39196968 instance=ExtResource("6_5ukr8")]
 position = Vector2(576, 464)
 scale = Vector2(0.07, 0.07)
@@ -455,11 +470,20 @@ limit_right = 1056
 limit_bottom = 1080
 position_smoothing_speed = 20.0
 
-[node name="Control" parent="Player" unique_id=1213252128 instance=ExtResource("12_7yui6")]
-offset_left = -4557.1426
-offset_top = -2571.4285
-offset_right = -4557.1426
-offset_bottom = -2571.4285
+[node name="Control" parent="." unique_id=1213252128 instance=ExtResource("12_7yui6")]
+offset_left = 257.00003
+offset_top = 284.0
+offset_right = 257.00003
+offset_bottom = 284.0
+
+[node name="EndScreens" type="CanvasLayer" parent="." unique_id=267920972]
+script = ExtResource("13_kn0ld")
+
+[node name="Defeat" parent="EndScreens" unique_id=1021850577 instance=ExtResource("13_e0ngr")]
+visible = false
+
+[node name="Defeat2" parent="EndScreens" unique_id=18789431 instance=ExtResource("14_kn0ld")]
+visible = false
 
 [connection signal="body_entered" from="World/Crops/PlantingZone" to="." method="_on_planting_zone_body_entered"]
 [connection signal="body_entered" from="World/Crops/PlantingZone" to="Player" method="_on_planting_zone_body_entered"]

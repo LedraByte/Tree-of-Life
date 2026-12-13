@@ -20,7 +20,7 @@ var farm_state = farm_states.PLANTING
 @onready var crops := $World/Crops/CropsUnwatered
 @onready var timer := $World/Crops/Timer
 @onready var tree := $Tree
-@onready var hud := $Player/Camera2D/Control
+@onready var hud := $Control
 var plant_legal: bool = true
 var bodies_in_plantzone: Array[Node2D]
 var crop_planted: bool = false

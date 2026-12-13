@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d2nev7u3rc1mt"]
+
+[ext_resource type="Texture2D" uid="uid://c6oq8nyak26br" path="res://Assets/main/ui/Victory.png" id="1_j2wod"]
+
+[node name="Defeat" type="Control" unique_id=1021850577]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Defeat" type="Label" parent="." unique_id=1452313560]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1768586249]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(56.363945, 31.337017)
+color = Color(0, 0, 0, 1)
+
+[node name="Victory" type="Sprite2D" parent="." unique_id=379504954]
+position = Vector2(961, 475)
+texture = ExtResource("1_j2wod")
