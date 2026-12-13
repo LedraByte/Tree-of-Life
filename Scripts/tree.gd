@@ -47,7 +47,8 @@ func gas_manager() -> void:
 		gas_timer.stop()
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
+	Global.tree_life = health
 	targets = RangeArea.get_overlapping_bodies()
 	if targets.is_empty():
 		change_state_to(states.PASSIVE)

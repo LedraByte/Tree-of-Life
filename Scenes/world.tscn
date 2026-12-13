@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://di8f6r6alf8cj" path="res://Assets/main/environment/ProperlyScaled/Crops.png" id="5_ikia7"]
 [ext_resource type="PackedScene" uid="uid://dm7p3131i0dv7" path="res://Scenes/player.tscn" id="6_5ukr8"]
 [ext_resource type="Texture2D" uid="uid://dhgwe0euvh4pc" path="res://Assets/main/environment/ProperlyScaled/Wet Crops.png" id="6_7yui6"]
+[ext_resource type="PackedScene" uid="uid://b06v50xhq7yeb" path="res://Scenes/hud.tscn" id="12_7yui6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7nmgc"]
 size = Vector2(38.28596, 20.466938)
@@ -420,24 +421,24 @@ scale = Vector2(55, 35)
 shape = SubResource("RectangleShape2D_iwtb6")
 
 [node name="Timer" type="Timer" parent="World/Crops" unique_id=815152016]
-wait_time = 3.0
+wait_time = 0.3
 one_shot = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=389248888]
 script = ExtResource("4_8j60k")
 
 [node name="Tree" parent="." unique_id=1497681995 instance=ExtResource("3_5a7ea")]
-visible = false
-position = Vector2(1182, 469.00006)
+z_index = 2
+position = Vector2(575, 682)
 scale = Vector2(3.435, 3.435)
 
 [node name="Zombies" type="Node2D" parent="." unique_id=370768903]
-visible = false
 position = Vector2(949, 794)
 script = ExtResource("4_5ukr8")
 
 [node name="zombie" parent="Zombies" unique_id=1093243137 instance=ExtResource("4_fo5ed")]
-visible = false
+position = Vector2(-387, 129)
+scale = Vector2(0.4, 0.4)
 
 [node name="Player" parent="." unique_id=39196968 instance=ExtResource("6_5ukr8")]
 position = Vector2(576, 464)
@@ -452,11 +453,17 @@ limit_left = 85
 limit_top = 42
 limit_right = 1056
 limit_bottom = 1080
-position_smoothing_enabled = true
 position_smoothing_speed = 20.0
+
+[node name="Control" parent="Player" unique_id=1213252128 instance=ExtResource("12_7yui6")]
+offset_left = -4557.1426
+offset_top = -2571.4285
+offset_right = -4557.1426
+offset_bottom = -2571.4285
 
 [connection signal="body_entered" from="World/Crops/PlantingZone" to="." method="_on_planting_zone_body_entered"]
 [connection signal="body_entered" from="World/Crops/PlantingZone" to="Player" method="_on_planting_zone_body_entered"]
 [connection signal="body_exited" from="World/Crops/PlantingZone" to="." method="_on_planting_zone_body_exited"]
 [connection signal="body_exited" from="World/Crops/PlantingZone" to="Player" method="_on_planting_zone_body_exited"]
 [connection signal="timeout" from="World/Crops/Timer" to="." method="_on_timer_timeout"]
+[connection signal="itsDay" from="CanvasModulate" to="." method="_on_canvas_modulate_its_day"]

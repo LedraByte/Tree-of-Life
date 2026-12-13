@@ -4,6 +4,10 @@ var dmg: float = 20
 @onready var dmg_area := $GasDmgArea
 var targets: Array[Node2D]
 var attacked_targets: Array[Node2D]
+@onready var green := $Green
+@onready var mod := $Green/CanvasModulate
+var gas_color = Color(1, 1, 1)
+var fire_color = Color(4.989, 1.095, 0.0, 1.0)
 
 
 func atk() -> void:
@@ -23,5 +27,10 @@ func fizz_out() -> void:
 
 func _ready() -> void:
 	fizz_out()
+	green.play("default")
+	if Global.tree_level >= 5:
+		mod.color = fire_color
+	else:
+		mod.color = gas_color
 func _physics_process(delta: float) -> void:
 	atk()

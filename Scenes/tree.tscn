@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cgahcs40dry7d"]
 
-[ext_resource type="Texture2D" uid="uid://c3d20feu53u44" path="res://Assets/Tree.png" id="1_0vwjc"]
 [ext_resource type="Script" uid="uid://ck7nbaiba3caq" path="res://Scripts/tree.gd" id="1_rsuno"]
+[ext_resource type="Texture2D" uid="uid://5t2w3s2e880b" path="res://Assets/main/tree/Tree (Deactive).png" id="2_rsuno"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iwtb6"]
 radius = 75.00667
@@ -17,9 +17,9 @@ collision_mask = 0
 script = ExtResource("1_rsuno")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=651456768]
-position = Vector2(0, -22)
-scale = Vector2(1, 1.6875)
-texture = ExtResource("1_0vwjc")
+position = Vector2(0, -29)
+scale = Vector2(0.06, 0.096)
+texture = ExtResource("2_rsuno")
 
 [node name="RangeArea" type="Area2D" parent="." unique_id=903764659]
 collision_layer = 0

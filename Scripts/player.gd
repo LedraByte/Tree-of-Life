@@ -1,3 +1,4 @@
+
 extends CharacterBody2D
 
 var speed: float = 300
@@ -19,6 +20,7 @@ var stateLock: bool = false
 var currentFacing: Vector2 = Vector2.DOWN
 @onready var anim := $AnimatedSprite2D
 var plant_state
+var harvest_ready: bool = false
 
 
 func update_plant_state() -> void:
@@ -46,16 +48,6 @@ func stateMachine(direction: Vector2) -> void:
 		currentState = playerState.IDLE
 	elif not stateLock:
 		currentState = playerState.RUNNING
-	if Global.farming and Global.plant_legal:
-		if plantMode == plantModes.PLANT:
-			currentState = playerState.PLANTING
-			stateLock = true
-		elif plantMode == plantModes.WATER:
-			currentState = playerState.WATERING
-			stateLock = true
-		elif plantMode == plantModes.HARVEST:
-			currentState = playerState.HARVESTING
-			stateLock = true
 
 func animationHandler() -> void:
 	anim.flip_h = false
@@ -88,37 +80,6 @@ func animationHandler() -> void:
 				anim.play("north_walk")
 				anim.offset = Vector2(0, 20)
 				anim.scale = Vector2(0.48, 0.48)
-	elif Global.farming and plantMode == plantModes.PLANT and not stateLock:
-		anim.flip_h = false
-		anim.play("plant")
-		anim.offset = Vector2(0, 83)
-		anim.scale = Vector2(0.7, 0.7)
-		await anim.animation_finished
-		stateLock = false
-		Global.farming = false
-		plantMode = plantModes.WATER
-		Global.planting_mode = "watering"
-	elif Global.farming and plantMode == plantModes.HARVEST and not stateLock:
-		anim.flip_h = false
-		anim.stop()
-		anim.play("harvest")
-		anim.offset = Vector2(0, 83)
-		anim.scale = Vector2(0.7, 0.7)
-		await anim.animation_finished
-		stateLock = false
-		Global.farming = false
-		plantMode = plantModes.PLANT
-		Global.planting_mode = "planting"
-	elif Global.farming and plantMode == plantModes.WATER and not stateLock:
-		anim.flip_h = false
-		anim.play("harvest")
-		anim.offset = Vector2(0, 83)
-		anim.scale = Vector2(0.7, 0.7)
-		await anim.animation_finished
-		stateLock = false
-		Global.farming = false
-		plantMode = plantModes.HARVEST
-		Global.planting_mode = "harvesting"
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")

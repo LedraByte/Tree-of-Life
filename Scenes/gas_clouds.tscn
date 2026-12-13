@@ -1,7 +1,64 @@
 [gd_scene format=3 uid="uid://mo3hi4nncxn4"]
 
 [ext_resource type="Script" uid="uid://ogho0akchu25" path="res://Scripts/gas_clouds.gd" id="1_3h7ij"]
-[ext_resource type="Texture2D" uid="uid://bk28nwuv7jf7w" path="res://Assets/main/environment/Grass.png" id="2_0f0jc"]
+[ext_resource type="Texture2D" uid="uid://dmuyyh86r3enc" path="res://Assets/main/tree/Spores.png" id="2_0f0jc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wdroa"]
+atlas = ExtResource("2_0f0jc")
+region = Rect2(0, 0, 3240, 3240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ueast"]
+atlas = ExtResource("2_0f0jc")
+region = Rect2(3240, 0, 3240, 3240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gypeu"]
+atlas = ExtResource("2_0f0jc")
+region = Rect2(6480, 0, 3240, 3240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0i44b"]
+atlas = ExtResource("2_0f0jc")
+region = Rect2(0, 3240, 3240, 3240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehavs"]
+atlas = ExtResource("2_0f0jc")
+region = Rect2(3240, 3240, 3240, 3240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fv8av"]
+atlas = ExtResource("2_0f0jc")
+region = Rect2(6480, 3240, 3240, 3240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5dge"]
+atlas = ExtResource("2_0f0jc")
+region = Rect2(0, 6480, 3240, 3240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7nmgc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wdroa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ueast")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gypeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0i44b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ehavs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fv8av")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5dge")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wl6ik"]
 size = Vector2(92, 40)
@@ -9,13 +66,18 @@ size = Vector2(92, 40)
 [node name="GasCloud" type="Node2D" unique_id=1567207931]
 script = ExtResource("1_3h7ij")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=625309246]
-scale = Vector2(0.08984375, 0.0390625)
-texture = ExtResource("2_0f0jc")
+[node name="Green" type="AnimatedSprite2D" parent="." unique_id=795104057]
+position = Vector2(0, 3.0000005)
+scale = Vector2(0.033, 0.023)
+sprite_frames = SubResource("SpriteFrames_7nmgc")
+frame_progress = 0.5377853
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Green" unique_id=409603365]
 
 [node name="GasDmgArea" type="Area2D" parent="." unique_id=1170470014]
 collision_layer = 8
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GasDmgArea" unique_id=2047639166]
+visible = false
 shape = SubResource("RectangleShape2D_wl6ik")
