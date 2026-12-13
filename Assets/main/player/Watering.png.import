@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c7b1yf820dr0q"
-path="res://.godot/imported/South Idle.png-4e4dfec29d59c757254fce0d71d51689.ctex"
+uid="uid://dn53k0o054vdr"
+path="res://.godot/imported/Watering.png-03362f67410c787b48591719e1c70bd8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/main/player/South Idle.png"
-dest_files=["res://.godot/imported/South Idle.png-4e4dfec29d59c757254fce0d71d51689.ctex"]
+source_file="res://Assets/main/player/Watering.png"
+dest_files=["res://.godot/imported/Watering.png-03362f67410c787b48591719e1c70bd8.ctex"]
 
 [params]
 

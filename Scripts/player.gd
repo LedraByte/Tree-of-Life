@@ -30,19 +30,30 @@ func animationHandler() -> void:
 	anim.offset.x = 0
 	anim.offset.y = 0
 	if currentState == playerState.IDLE:
-		anim.play("idle")
+		pass # TODO: ADD IDLE STATE
 	elif currentState == playerState.RUNNING:
 		match currentFacing:
 			Vector2.DOWN:
+				anim.flip_h = false
 				anim.play("south_walk")
-				anim.offset.x = -70
+				anim.offset = Vector2.ZERO
+				anim.scale = Vector2.ONE
 			Vector2.RIGHT:
+				anim.flip_h = false
 				anim.play("east_walk")
+				anim.offset = Vector2(0, 40)
+				anim.scale = Vector2(0.47, 0.47)
 			Vector2.LEFT:
 				anim.flip_h = true
 				anim.play("east_walk")
+				anim.offset = Vector2(0, 40)
+				anim.scale = Vector2(0.47, 0.47)
 			Vector2.UP:
-				pass
+				anim.flip_h = false
+				anim.play("north_walk")
+				anim.offset = Vector2(0, 20)
+				anim.scale = Vector2(0.48, 0.48)
+				
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("left", "right", "up", "down")

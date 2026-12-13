@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://baru7mmktvj6f"
-path="res://.godot/imported/east walk.png-05d9086a54d9ed1cfafe909386a223d6.ctex"
+uid="uid://dm0vwqo7py28c"
+path="res://.godot/imported/Right Walk.png-82d899bae1e3674ae61ca5cb2b6c02a4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/main/player/east walk.png"
-dest_files=["res://.godot/imported/east walk.png-05d9086a54d9ed1cfafe909386a223d6.ctex"]
+source_file="res://Assets/main/player/Right Walk.png"
+dest_files=["res://.godot/imported/Right Walk.png-82d899bae1e3674ae61ca5cb2b6c02a4.ctex"]
 
 [params]
 

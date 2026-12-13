@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://dsw0p7f7vvyss" path="res://Scripts/zombies.gd" id="4_5ukr8"]
 [ext_resource type="Script" uid="uid://c1f0sp3jtufid" path="res://Scripts/day_night.gd" id="4_8j60k"]
 [ext_resource type="PackedScene" uid="uid://c6w7fjdt3mbdm" path="res://Scenes/zombie.tscn" id="4_fo5ed"]
+[ext_resource type="PackedScene" uid="uid://dm7p3131i0dv7" path="res://Scenes/player.tscn" id="6_5ukr8"]
 
 [node name="World" type="Node2D" unique_id=1198355388]
 script = ExtResource("1_go701")
@@ -18,18 +19,27 @@ offset_bottom = 37.0
 scale = Vector2(48.4, 27.84)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=389248888]
+visible = false
 position = Vector2(302, 171)
 scale = Vector2(2.4, 2.4)
 script = ExtResource("4_8j60k")
 
 [node name="Entities" type="Node2D" parent="." unique_id=762395101]
+visible = false
 
 [node name="Tree" parent="." unique_id=1497681995 instance=ExtResource("3_5a7ea")]
+visible = false
 position = Vector2(1182, 469.00006)
 scale = Vector2(3.435, 3.435)
 
 [node name="Zombies" type="Node2D" parent="." unique_id=370768903]
+visible = false
 position = Vector2(949, 794)
 script = ExtResource("4_5ukr8")
 
 [node name="zombie" parent="Zombies" unique_id=1093243137 instance=ExtResource("4_fo5ed")]
+visible = false
+
+[node name="Player" parent="." unique_id=39196968 instance=ExtResource("6_5ukr8")]
+position = Vector2(1012, 566)
+scale = Vector2(0.3130175, 0.3130175)
