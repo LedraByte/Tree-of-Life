@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cvwfv452q07fu"]
+
+[ext_resource type="FontFile" path="res://Assets/main/External/kenney_kenney-fonts/Fonts/Kenney Future.ttf" id="1_e0onf"]
+[ext_resource type="Script" uid="uid://d0g0nb6kii7jk" path="res://Scripts/hud.gd" id="1_fccik"]
+
+[node name="Control" type="CanvasLayer" unique_id=538776563]
+script = ExtResource("1_fccik")
+
+[node name="Health" type="Label" parent="." unique_id=686671530]
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 58.0
+offset_bottom = 35.0
+theme_override_fonts/font = ExtResource("1_e0onf")
+theme_override_font_sizes/font_size = 20
+text = "asd"
+
+[node name="XP" type="Label" parent="." unique_id=1783864542]
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 58.0
+offset_bottom = 71.0
+theme_override_fonts/font = ExtResource("1_e0onf")
+theme_override_font_sizes/font_size = 20
+text = "asd"
+
+[node name="Level" type="Label" parent="." unique_id=1564437143]
+offset_left = 8.0
+offset_top = 89.0
+offset_right = 58.0
+offset_bottom = 112.0
+theme_override_fonts/font = ExtResource("1_e0onf")
+theme_override_font_sizes/font_size = 20
+text = "asd"

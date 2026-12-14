@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bukqmqlk5m5r3"]
+
+[ext_resource type="Texture2D" path="res://Assets/main/ui/Defeat.png" id="1_w158h"]
+
+[node name="Defeat" type="CanvasLayer" unique_id=820700668]
+
+[node name="Defeat" type="Label" parent="." unique_id=1452313560]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1768586249]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(56.363945, 31.337017)
+color = Color(0, 0, 0, 1)
+
+[node name="Victory" type="Sprite2D" parent="." unique_id=379504954]
+position = Vector2(941, 439)
+texture = ExtResource("1_w158h")

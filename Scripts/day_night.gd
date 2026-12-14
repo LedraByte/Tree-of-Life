@@ -13,6 +13,7 @@ func set_day() -> void:
 	var tween = create_tween()
 	tween.tween_property(self, "color", dayColor, 2)
 	await tween.finished
+	Global.day_count += 1
 	itsDay.emit()
 
 

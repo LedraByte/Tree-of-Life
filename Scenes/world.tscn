@@ -11,6 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://di8f6r6alf8cj" path="res://Assets/main/environment/ProperlyScaled/Crops.png" id="5_ikia7"]
 [ext_resource type="PackedScene" uid="uid://dm7p3131i0dv7" path="res://Scenes/player.tscn" id="6_5ukr8"]
 [ext_resource type="Texture2D" uid="uid://dhgwe0euvh4pc" path="res://Assets/main/environment/ProperlyScaled/Wet Crops.png" id="6_7yui6"]
+[ext_resource type="PackedScene" uid="uid://cvwfv452q07fu" path="res://Scenes/hud.tscn" id="12_7yui6"]
+[ext_resource type="PackedScene" uid="uid://ccjvv6i876yu5" path="res://Scenes/defeat.tscn" id="13_e0ngr"]
+[ext_resource type="PackedScene" uid="uid://bukqmqlk5m5r3" path="res://Scenes/Victory.tscn" id="14_kn0ld"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7nmgc"]
 size = Vector2(38.28596, 20.466938)
@@ -420,24 +423,24 @@ scale = Vector2(55, 35)
 shape = SubResource("RectangleShape2D_iwtb6")
 
 [node name="Timer" type="Timer" parent="World/Crops" unique_id=815152016]
-wait_time = 3.0
+wait_time = 0.2
 one_shot = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=389248888]
 script = ExtResource("4_8j60k")
 
 [node name="Tree" parent="." unique_id=1497681995 instance=ExtResource("3_5a7ea")]
-visible = false
-position = Vector2(1182, 469.00006)
+z_index = 2
+position = Vector2(577.00006, 665.00006)
 scale = Vector2(3.435, 3.435)
 
 [node name="Zombies" type="Node2D" parent="." unique_id=370768903]
-visible = false
-position = Vector2(949, 794)
+z_index = 3
+position = Vector2(578, 989)
+scale = Vector2(0.51, 0.51)
 script = ExtResource("4_5ukr8")
 
 [node name="zombie" parent="Zombies" unique_id=1093243137 instance=ExtResource("4_fo5ed")]
-visible = false
 
 [node name="Player" parent="." unique_id=39196968 instance=ExtResource("6_5ukr8")]
 position = Vector2(576, 464)
@@ -455,8 +458,19 @@ limit_bottom = 1080
 position_smoothing_enabled = true
 position_smoothing_speed = 20.0
 
+[node name="Control" parent="." unique_id=1213252128 instance=ExtResource("12_7yui6")]
+
+[node name="Victory" parent="." unique_id=1021850577 instance=ExtResource("14_kn0ld")]
+visible = false
+
+[node name="Defeat" parent="." unique_id=1496952229 instance=ExtResource("13_e0ngr")]
+visible = false
+
 [connection signal="body_entered" from="World/Crops/PlantingZone" to="." method="_on_planting_zone_body_entered"]
 [connection signal="body_entered" from="World/Crops/PlantingZone" to="Player" method="_on_planting_zone_body_entered"]
 [connection signal="body_exited" from="World/Crops/PlantingZone" to="." method="_on_planting_zone_body_exited"]
 [connection signal="body_exited" from="World/Crops/PlantingZone" to="Player" method="_on_planting_zone_body_exited"]
 [connection signal="timeout" from="World/Crops/Timer" to="." method="_on_timer_timeout"]
+[connection signal="itsNight" from="CanvasModulate" to="Zombies" method="_on_canvas_modulate_its_night"]
+[connection signal="defeat" from="Tree" to="." method="_on_tree_defeat"]
+[connection signal="victory" from="Tree" to="." method="_on_tree_victory"]

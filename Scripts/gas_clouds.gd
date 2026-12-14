@@ -4,7 +4,7 @@ var dmg: float = 20
 @onready var dmg_area := $GasDmgArea
 var targets: Array[Node2D]
 var attacked_targets: Array[Node2D]
-
+@onready var anim := $Sprite2D
 
 func atk() -> void:
 	targets = dmg_area.get_overlapping_bodies()
@@ -22,6 +22,7 @@ func fizz_out() -> void:
 
 
 func _ready() -> void:
+	anim.play("default")
 	fizz_out()
 func _physics_process(delta: float) -> void:
 	atk()

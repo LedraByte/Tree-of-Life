@@ -14,6 +14,9 @@ var gas_ready: bool = true
 var gas_scene: PackedScene = preload("res://Scenes/gas_clouds.tscn")
 @onready var gas_parent := $Attacks/GasClouds
 var gas_targets: Array[Node2D]
+var lvl: int = 1
+signal defeat
+signal victory
 
 var targets: Array[Node2D]
 
@@ -23,8 +26,19 @@ func change_state_to(state: states) -> void:
 		self.state = state
 
 
+func global_update() -> void:
+	lvl = Global.tree_level
+	Global.tree_life = health
+
+
+func lvl_11_check() -> void:
+	if lvl == 11:
+		emit_signal("victory")
+
+
 func die() -> void:
 	alive = false
+	emit_signal("defeat")
 
 
 func take_dmg(dmg: float) -> void:
@@ -47,6 +61,10 @@ func gas_manager() -> void:
 		gas_timer.stop()
 
 
+func _ready() -> void:
+	Global.tree_level = 1
+
+
 func _physics_process(delta: float) -> void:
 	targets = RangeArea.get_overlapping_bodies()
 	if targets.is_empty():
@@ -54,6 +72,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		change_state_to(states.ATTACKING)
 	gas_manager()
+	global_update()
+	lvl_11_check()
 
 
 func _on_gas_timer_timeout() -> void:

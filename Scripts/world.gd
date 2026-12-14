@@ -48,6 +48,7 @@ func farming() -> void:
 		crops_watered.visible = false
 		crops.visible = false
 		farm_state = farm_states.PLANTING
+		Global.xp += 10
 		Global.planting_mode = "planting"
 
 
@@ -76,3 +77,17 @@ func _on_planting_zone_body_exited(body: Node2D) -> void:
 
 func _on_timer_timeout() -> void:
 	Global.plant_legal = true
+
+
+func _on_tree_defeat() -> void:
+	for child in get_children():
+		if child != $Victory and child != $Defeat:
+			child.visible = false
+	$Defeat.visible = true
+
+
+func _on_tree_victory() -> void:
+	for child in get_children():
+		if child != $Victory and child != $Defeat:
+			child.visible = false
+	$Victory.visible = true

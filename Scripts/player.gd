@@ -49,13 +49,10 @@ func stateMachine(direction: Vector2) -> void:
 	if Global.farming and Global.plant_legal:
 		if plantMode == plantModes.PLANT:
 			currentState = playerState.PLANTING
-			stateLock = true
 		elif plantMode == plantModes.WATER:
 			currentState = playerState.WATERING
-			stateLock = true
 		elif plantMode == plantModes.HARVEST:
 			currentState = playerState.HARVESTING
-			stateLock = true
 
 func animationHandler() -> void:
 	anim.flip_h = false

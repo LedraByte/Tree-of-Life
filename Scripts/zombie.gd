@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 var health: float = 100
-var speed: float = 300
+var speed: float = 150
 var direction: Vector2 = Vector2.UP
 var can_attack: bool = true
 var dmg: float = 50
@@ -17,6 +17,7 @@ var state: states = states.MOVING
 var state_lock: bool = false
 var target: Node2D
 var atk_target: Node2D
+@onready var zombie := $Sprite2D
 
 
 func die() -> void:
@@ -44,6 +45,10 @@ func update_dir() -> void:
 		direction = distance.normalized()
 	else:
 		direction = Vector2.ZERO
+
+
+func _ready() -> void:
+	zombie.play("default")
 
 
 func _physics_process(_delta: float) -> void:
