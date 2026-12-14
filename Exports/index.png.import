@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4dohdri8bi07"
-path="res://.godot/imported/WORLD.png-969f506bef12a4b827a2e7617fec7b05.ctex"
+uid="uid://71870ppcnkig"
+path="res://.godot/imported/index.png-e90f5f160aab97165313f303aac8e9e1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/main/environment/ProperlyScaled/WORLD.png"
-dest_files=["res://.godot/imported/WORLD.png-969f506bef12a4b827a2e7617fec7b05.ctex"]
+source_file="res://Exports/index.png"
+dest_files=["res://.godot/imported/index.png-e90f5f160aab97165313f303aac8e9e1.ctex"]
 
 [params]
 
